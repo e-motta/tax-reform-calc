@@ -64,12 +64,14 @@ sources:
     url: "https://www.planalto.gov.br/ccivil_03/congresso/rsf/rsf22-89.htm"
   rsf_61:
     citation: "Resolução do Senado Federal nº 61, de 10 de dezembro de 2026"
-    url: "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?data=11/12/2026&jornal=515&pagina=4"
-    dou: "DOU de 11/12/2026, Seção 1, nº 233, pág. 4 (código 05152026121100004)"
+    url: "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
+    dou: "DOU de 11/12/2026, Seção 1, nº 233, pág. 4"
     senate_bill: "https://www25.senado.leg.br/web/atividade/materias/-/materia/176876"
     mirror: "https://www.legisweb.com.br/legislacao/?id=505934"
     note: >-
-      Official text in the DOU of 11 December 2026, Seção 1, page 4. Fixes the
-      2027 CBS reference rate at 10.5% and the government-purchases redutor at
-      39.7%. Promulgated from PRS 76/2026. The 39.7% redutor is not modelled:
-      the customer here is a final consumer.
+      Official text on the Senate legislation page. Published in the DOU of
+      11 December 2026, Seção 1, nº 233, page 4. The Imprensa Nacional page
+      viewer does not keep a stable link, and no in.gov.br/web/dou article
+      URL was available. Fixes the 2027 CBS reference rate at 10.5% and the
+      government-purchases redutor at 39.7%. Promulgated from PRS 76/2026.
+      The 39.7% redutor is not modelled: the customer here is a final consumer.
