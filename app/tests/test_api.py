@@ -12,8 +12,8 @@ def test_health_reports_the_rules_version():
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["rules_version"] == "2026-11-13"
-    assert body["rules_as_of"] == "2026-11-13"
+    assert body["rules_version"] == "2026-12-11"
+    assert body["rules_as_of"] == "2026-12-11"
 
 
 def test_rules_catalogue_is_bilingual_and_marks_simples():

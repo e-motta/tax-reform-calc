@@ -7,8 +7,8 @@ from app.engine.loader import load_rules
 
 def test_shipped_rules_carry_a_source_and_an_as_of_date():
     rules = load_rules()
-    assert rules.version == "2026-11-13"
-    assert str(rules.manifest.as_of) == "2026-11-13"
+    assert rules.version == "2026-12-11"
+    assert str(rules.manifest.as_of) == "2026-12-11"
     assert rules.manifest.estimates.source.strip()
     assert rules.manifest.estimates.tcu_source_url.startswith("https://")
     assert rules.manifest.estimates.statutory_review_cap == Decimal("0.265")
