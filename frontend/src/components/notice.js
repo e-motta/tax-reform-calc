@@ -18,7 +18,7 @@ export function renderNotice() {
   const notice = $("notice");
   notice.replaceChildren();
   const rsf = document.createElement("a");
-  rsf.href = "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?data=11/12/2026&jornal=515&pagina=4";
+  rsf.href = "https://legis.senado.leg.br/norma/44612226/publicacao/44616287";
   rsf.textContent = state.lang === "pt" ? "Resolução do Senado nº 61/2026" : "Senate Resolution 61/2026";
   if (state.lang === "pt") {
     notice.append(
