@@ -115,20 +115,29 @@ def test_2026_test_tax_does_not_raise_the_burden(rules):
     assert "cbs_estimated" not in year.flags
 
 
-def test_2027_replaces_pis_cofins_and_cuts_the_cbs_reference(rules):
+def test_2027_replaces_pis_cofins_with_the_official_cbs_rate(rules):
     result = _run(rules)
     year = _year(result, 2027)
     assert _line(year, "pis").amount == 0
     assert _line(year, "cofins").amount == 0
-    # 9.21% minus the statutory 0.1 percentage point.
-    assert _line(year, "cbs").rate == Decimal("0.0911")
-    assert _line(year, "cbs").estimated is True
+    # RSF 61/2026 reference of 10.5%, minus the statutory 0.1 percentage point.
+    assert _line(year, "cbs").rate == Decimal("0.104")
+    assert _line(year, "cbs").estimated is False
+    assert _line(year, "cbs").amount == Decimal("104.00")
     assert _line(year, "ibs_state").rate == Decimal("0.0005")
     assert _line(year, "ibs_municipal").rate == Decimal("0.0005")
     assert _line(year, "ibs_state").estimated is False
     # ICMS is still fully inside the invoice, so the invoice is 1000 / 0.82.
     assert year.customer_price > Decimal("1000")
-    assert "cbs_estimated" in year.flags
+    assert "cbs_estimated" not in year.flags
+
+    # 2028 holds the 10.5% reference as an estimate, minus 0.1 percentage point.
+    year_2028 = _year(result, 2028)
+    assert _line(year_2028, "cbs").rate == Decimal("0.104")
+    assert _line(year_2028, "cbs").amount == Decimal("104.00")
+    assert _line(year_2028, "cbs").estimated is True
+    assert "cbs_estimated" in year_2028.flags
+    assert year_2028.customer_price == year.customer_price
 
 
 def test_phase_out_and_full_rate_in_2033(rules):
@@ -136,7 +145,8 @@ def test_phase_out_and_full_rate_in_2033(rules):
     year_2029 = _year(result, 2029)
     assert _line(year_2029, "icms").rate == Decimal("0.162")  # 18% * 90%
     assert _line(year_2029, "ibs").rate == Decimal("0.0187")  # 18.70% * 10%
-    assert _line(year_2029, "cbs").rate == Decimal("0.0921")
+    assert _line(year_2029, "cbs").rate == Decimal("0.105")
+    assert _line(year_2029, "cbs").estimated is True
 
     year_2032 = _year(result, 2032)
     assert _line(year_2032, "icms").rate == Decimal("0.108")  # 18% * 60%
@@ -145,19 +155,20 @@ def test_phase_out_and_full_rate_in_2033(rules):
     year_2033 = _year(result, 2033)
     assert _line(year_2033, "icms").amount == 0
     assert _line(year_2033, "pis").amount == 0
-    assert _line(year_2033, "cbs").amount == Decimal("92.10")
+    assert _line(year_2033, "cbs").amount == Decimal("105.00")
     assert _line(year_2033, "ibs").amount == Decimal("187.00")
-    assert year_2033.customer_price == Decimal("1279.10")
-    assert year_2033.nominal_cbs_ibs_rate == Decimal("0.2791")
+    assert year_2033.customer_price == Decimal("1292.00")
+    assert year_2033.nominal_cbs_ibs_rate == Decimal("0.2920")
 
 
 def test_reductions_apply_to_the_reference_and_to_the_test_rates(rules):
     food = _run(rules, category_id="food_reduced")
     # 60% reduction leaves 40% of the rate.
-    assert _line(_year(food, 2033), "cbs").rate == Decimal("0.03684")
+    assert _line(_year(food, 2033), "cbs").rate == Decimal("0.042")
     assert _line(_year(food, 2033), "ibs").rate == Decimal("0.0748")
-    # 2027: (9.21% - 0.1pp) * 40%.
-    assert _line(_year(food, 2027), "cbs").rate == Decimal("0.03644")
+    # 2027: 10.4% * 40%. The 60% reduction applies to the official rate.
+    assert _line(_year(food, 2027), "cbs").rate == Decimal("0.0416")
+    assert _line(_year(food, 2027), "cbs").estimated is False
     assert _line(_year(food, 2026), "cbs").rate == Decimal("0.0036")
 
     basket = _run(rules, category_id="basic_food_basket")
@@ -167,11 +178,11 @@ def test_reductions_apply_to_the_reference_and_to_the_test_rates(rules):
     assert _line(basket.baseline, "icms").rate == Decimal("0.18")
 
     education = _run(rules, category_id="education_services")
-    assert _line(_year(education, 2033), "cbs").rate == Decimal("0.03684")
+    assert _line(_year(education, 2033), "cbs").rate == Decimal("0.042")
     assert _line(education.baseline, "iss").rate == Decimal("0.05")
 
     lawyer = _run(rules, category_id="professional_services")
-    assert _line(_year(lawyer, 2033), "cbs").rate == Decimal("0.06447")
+    assert _line(_year(lawyer, 2033), "cbs").rate == Decimal("0.0735")
 
 
 def test_selective_tax_uses_the_2027_provisional_measure(rules):

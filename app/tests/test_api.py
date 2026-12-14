@@ -12,8 +12,8 @@ def test_health_reports_the_rules_version():
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["rules_version"] == "2026-11-13"
-    assert body["rules_as_of"] == "2026-11-13"
+    assert body["rules_version"] == "2026-12-11"
+    assert body["rules_as_of"] == "2026-12-11"
 
 
 def test_rules_catalogue_is_bilingual_and_marks_simples():
@@ -21,7 +21,9 @@ def test_rules_catalogue_is_bilingual_and_marks_simples():
     assert response.status_code == 200
     body = response.json()
     assert body["estimates"]["tcu_used_in_calculation"] is False
-    assert body["estimates"]["cbs_reference"] == "0.0921"
+    assert body["estimates"]["cbs_reference"] == "0.105"
+    assert body["estimates"]["ibs_reference"] == "0.1870"
+    assert body["estimates"]["combined_reference"] == "0.2920"
     categories = {item["id"]: item for item in body["categories"]}
     assert categories["standard_goods"]["name_en"]
     assert categories["standard_goods"]["name_pt"]
@@ -60,7 +62,7 @@ def test_calculate_returns_the_transition(rules_payload=None):
     assert body["origin_uf"] == "SP"
     assert [year["year"] for year in body["years"]] == list(range(2026, 2034))
     assert body["baseline"]["kind"] == "baseline"
-    assert body["years"][-1]["customer_price"] == "1279.10"
+    assert body["years"][-1]["customer_price"] == "1292.00"
 
 
 def test_simples_is_a_structured_rejection():

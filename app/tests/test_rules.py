@@ -7,8 +7,8 @@ from app.engine.loader import load_rules
 
 def test_shipped_rules_carry_a_source_and_an_as_of_date():
     rules = load_rules()
-    assert rules.version == "2026-11-13"
-    assert str(rules.manifest.as_of) == "2026-11-13"
+    assert rules.version == "2026-12-11"
+    assert str(rules.manifest.as_of) == "2026-12-11"
     assert rules.manifest.estimates.source.strip()
     assert rules.manifest.estimates.tcu_source_url.startswith("https://")
     assert rules.manifest.estimates.statutory_review_cap == Decimal("0.265")
@@ -33,9 +33,10 @@ def test_shipped_rules_carry_a_source_and_an_as_of_date():
     assert rules.regimes.iss_exclusion_source.strip()
 
 
-def test_reference_pair_is_the_comite_gestor_estimate_not_the_tcu_figure():
+def test_later_years_use_the_2027_cbs_reference_and_keep_the_ibs_estimate():
     estimates = load_rules().manifest.estimates
-    assert estimates.cbs_reference == Decimal("0.0921")
+    assert estimates.cbs_reference == Decimal("0.105")
     assert estimates.ibs_reference == Decimal("0.1870")
+    assert estimates.combined_reference == Decimal("0.2920")
     assert estimates.tcu_cbs_reference == Decimal("0.113")
     assert estimates.cbs_reference != estimates.tcu_cbs_reference
