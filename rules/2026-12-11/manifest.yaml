@@ -16,9 +16,9 @@ estimates:
   source: >-
     Senado Notícias, 26 October 2026, reporting the working estimate adopted,
     without official status, by the Comitê Gestor do IBS: CBS 9.21% and IBS
-    18.70% (combined 27.91%). For 2027, the CBS now has an official reference
-    rate of 10.5% fixed by RSF 61/2026 (see sources.rsf_61), so only the IBS
-    component remains an estimate.
+    18.70% (combined 27.91%). For 2027 the CBS has an official 10.5%
+    reference (RSF 61/2026). The 9.21% CBS estimate still applies from 2028,
+    and the IBS estimate from 2029.
   source_url: >-
     https://www12.senado.leg.br/noticias/materias/2026/10/26/reforma-tributaria-aliquota-da-cbs-avanca-nesta-semana
   tcu_cbs_reference: "0.113"
