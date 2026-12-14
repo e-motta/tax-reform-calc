@@ -78,13 +78,17 @@ years:
       state: "0.0005"
       municipal: "0.0005"
     source: >-
-      LC 214/2025, arts. 344 and 347. Same statutory test rates as 2027 for the
-      IBS. CBS is the reference rate minus 0.1 percentage point; that reference
-      is an estimate until the Senate fixes it.
+      LC 214/2025, arts. 344 and 347. IBS keeps the 2027 statutory test rates.
+      The Senate has not fixed the 2028 CBS reference. This ruleset uses the
+      latest official reference, 10.5% from RSF 61/2026, as the estimate, then
+      subtracts 0.1 percentage point. The CBS shown here is 10.4% and stays
+      marked as an estimate.
     source_pt: >-
       LC 214/2025, arts. 344 e 347. O IBS mantém as alíquotas de teste de 2027.
-      A CBS é a alíquota de referência menos 0,1 ponto percentual; essa
-      referência é uma estimativa até o Senado fixá-la.
+      O Senado ainda não fixou a referência da CBS de 2028. Esta versão usa a
+      última referência oficial, 10,5% da RSF 61/2026, como estimativa, e
+      desconta 0,1 ponto percentual. A CBS mostrada aqui é de 10,4% e continua
+      marcada como estimativa.
   - year: 2029
     pis_cofins: false
     ipi: false
@@ -98,12 +102,14 @@ years:
       fraction: "0.10"
     source: >-
       LC 214/2025, arts. 361, 501 and 508. ICMS and ISS at 90% of the rates in
-      force on 31 December 2028. CBS at the reference rate. IBS projected at
-      10% of the estimated full reference.
+      force on 31 December 2028. CBS at the 10.5% reference fixed for 2027 by
+      RSF 61/2026, held as an estimate because the Senate has not fixed this
+      year. IBS projected at 10% of the estimated full reference.
     source_pt: >-
       LC 214/2025, arts. 361, 501 e 508. ICMS e ISS a 90% das alíquotas vigentes
-      em 31 de dezembro de 2028. CBS na alíquota de referência. IBS estimado em
-      10% da alíquota cheia.
+      em 31 de dezembro de 2028. CBS na referência de 10,5% fixada para 2027
+      pela RSF 61/2026, mantida como estimativa porque o Senado ainda não fixou
+      este ano. IBS estimado em 10% da alíquota cheia.
   - year: 2030
     pis_cofins: false
     ipi: false

@@ -37,9 +37,9 @@ The replacement is a transition, not a flip. Complementary Law [214/2025](https:
 | --- | --- |
 | 2026 | CBS 0.9% and state IBS 0.1%. Offset against PIS/COFINS, or waived if the accessory obligations are met. No extra burden. PIS, COFINS, ICMS and ISS stay. |
 | 2027 | PIS, COFINS and IPI end. CBS is 10.4%: the 10.5% reference fixed by Senate Resolution 61/2026, minus 0.1 percentage point (LC 214/2025, art. 347). IBS is 0.05% state plus 0.05% municipal. The selective tax starts. ICMS and ISS stay at full rate. |
-| 2028 | Same statutory shape as 2027, but the Senate has not fixed the 2028 CBS reference, so that year still uses the 9.21% estimate minus 0.1 percentage point. |
-| 2029–2032 | ICMS and ISS fall to 90%, 80%, 70%, then 60% of the rate in force on 31 December 2028. IBS is phased in against that loss. CBS is at its reference rate. |
-| 2033 | ICMS and ISS are gone. CBS and IBS are at their reference rates. |
+| 2028 | Same statutory shape as 2027. The Senate has not fixed the 2028 CBS reference, so the estimate is the latest official one: 10.5% from Resolution 61/2026, minus 0.1 percentage point, which is 10.4%, and it stays marked as an estimate. |
+| 2029–2032 | ICMS and ISS fall to 90%, 80%, 70%, then 60% of the rate in force on 31 December 2028. IBS is phased in against the 18.70% estimate. CBS is at the 10.5% reference, held as an estimate. |
+| 2033 | ICMS and ISS are gone. CBS is at the 10.5% reference and IBS at the 18.70% estimate. Both are still estimates. |
 
 The Senate fixed the 2027 CBS reference at 10.5% in Resolution 61 of 10 December 2026, published in the DOU on 11 December 2026. Later years are still estimates. The page says so, in the yellow note, and it shows the date.
 
@@ -53,7 +53,7 @@ The price is what the supplier keeps before consumption taxes.
 - CBS and IBS do not tax themselves, and through 2032 they also ignore ICMS, ISS, PIS and COFINS ([LC 214/2025, art. 12, § 2º](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm)). On this price basis their base is the net price, so they are added on top.
 - An interstate sale of goods to a final consumer bears the destination state's modal ICMS. The origin keeps the interstate rate from [Senate Resolution 22/1989](https://www.planalto.gov.br/ccivil_03/congresso/rsf/rsf22-89.htm) (7% or 12%). The destination keeps the difference, the DIFAL. The 4% rate for imported goods is not applied.
 
-The number on the card is the effective rate: tax divided by what the customer pays. A nominal 27.91% charged on top of the price is not 27.91% of the price. Both figures are on the page.
+The number on the card is the effective rate: tax divided by what the customer pays. A nominal 29.20% charged on top of the price is not 29.20% of the price. Both figures are on the page.
 
 This is the tax debited on one supply. It is not the net burden of a firm that credits tax on its inputs, under the old non-cumulative PIS/COFINS or under the new VAT.
 
@@ -63,10 +63,11 @@ This is the tax debited on one supply. It is not the net burden of a firm that c
 
 For 2027 the CBS reference is official. [Senate Resolution 61 of 10 December 2026](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?data=11/12/2026&jornal=515&pagina=4), published in the DOU on 11 December 2026 (Seção 1, page 4), fixes it at **10.5%**. LC 214/2025, art. 347, then reduces the rate charged in 2027 and 2028 by 0.1 percentage point, so the 2027 standard CBS rate in this tool is **10.4%**. [Agência Senado](https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027) states that standard rate directly. The resolution also sets a 39.7% redutor for purchases by the direct public administration, autarquias and public foundations. That redutor is not modelled: the customer here is a final consumer. The bill page is [PRS 76/2026](https://www25.senado.leg.br/web/atividade/materias/-/materia/176876); a text mirror is on [LegisWeb](https://www.legisweb.com.br/legislacao/?id=505934).
 
-From 2028 the Senate has not fixed the year's reference, so two earlier CBS figures remain, and they are not the same number:
+From 2028 the Senate has not fixed the year's CBS reference. The estimate is the latest official one, the **10.5%** fixed for 2027, because that is the best published reference. 2028 CBS is that 10.5% minus 0.1 percentage point, so **10.4%**, and it stays marked as an estimate. From 2029 the CBS estimate is the full **10.5%**.
 
-- The Comitê Gestor do IBS working estimate, reported by [Senado Notícias on 26 October 2026](https://www12.senado.leg.br/noticias/materias/2026/10/26/reforma-tributaria-aliquota-da-cbs-avanca-nesta-semana) without official status: **CBS 9.21% and IBS 18.70%**, combined 27.91%. This is the pair the arithmetic still uses for 2028 and later, because it is a pair. 2028 CBS is that 9.21% minus 0.1 percentage point.
-- The [TCU calculation of 28 October 2026](https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo): a CBS reference of **11.3%**, sent to the Senate. The Senate fixed 2027 at 10.5%, below that figure. There is no IBS rate beside the TCU number. It is shown in the note and **not used in the arithmetic**.
+The IBS reference is still **18.70%**. [Resolução CGIBS nº 14, de 29 de julho de 2026](https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf) adopts that premise in its annex (quadro 2, and 18.70% in the calculation memory), in line with projections from the Secretaria Extraordinária da Reforma Tributária. Nothing newer replaced it: RSF 61/2026 fixes only the CBS, the [Agência Senado account of 9 December 2026](https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027) does not set an IBS reference, and the TCU figure has no paired IBS rate. The combined **29.20%** is the sum of 10.5% and 18.70%. It is an estimate, not a rate the Senate has fixed.
+
+- The [TCU calculation of 28 October 2026](https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo): a CBS reference of **11.3%**, sent to the Senate. The Senate fixed 2027 at 10.5%, below that figure, and later years use that 10.5% rather than 11.3%. There is no IBS rate beside the TCU number. It is shown in the note and **not used in the arithmetic**.
 
 The 26.5% figure in the statute is a review cap ([LC 214/2025, art. 475, § 11](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm)), not the rate.
 
