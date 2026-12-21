@@ -216,6 +216,10 @@ body {
 
 .notice a { color: inherit; }
 
+.notice p { margin: 0; }
+
+.notice p + p { margin-top: 0.65rem; }
+
 main {
   margin-top: 1.4rem;
   display: grid;

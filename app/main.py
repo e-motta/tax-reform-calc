@@ -16,7 +16,13 @@ The calculator covers ICMS, PIS, COFINS and, where a ruleset sets a rate, IPI,
 against CBS, IBS and the selective tax, for each year from 2026 to 2033.
 Rates live in versioned YAML under `rules/`, with a citation and an as-of
 date. From 2028 the CBS reference, and from 2029 the IBS reference, are
-estimates and are labelled as such. The 2027 CBS rate is statutory.
+estimates and are labelled as such. The 2027 CBS rate is statutory:
+10.4%, the 10.5% reference in Senate Resolution 61/2026 minus 0.1
+percentage point. On 21 December 2026 the STF homologated an agreement
+in ADIs 8053 and 8071 that moves the start of CBS, the new IBS rates and
+the selective tax from 1 January 2027 to 1 March 2027. January and
+February 2027 stay on the 2026 rules. The annual figures are unchanged
+and describe the regime from 1 March.
 
 This is one taxable supply, with no input credit. It is a comparison of the
 tax debited on the operation, not a filing tool.
