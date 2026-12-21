@@ -223,7 +223,9 @@ def test_ipi_is_added_outside_the_gross_up_when_a_ruleset_sets_it(rules):
     assert ipi.amount == (invoice * Decimal("0.10")).quantize(
         Decimal("0.01"), rounding=ROUND_HALF_UP
     )
-    # Gone with the IPI in 2027, apart from the Manaus residue this version skips.
+    # The 2027 column is the regime from 1 March. IPI is absent there, apart
+    # from the Manaus residue this version skips. January and February stay
+    # on the 2026 rules and are not a separate column.
     assert "ipi" not in {line.code for line in _year(result, 2027).lines}
     assert result.baseline.customer_price - result.baseline.total_tax == NET
 

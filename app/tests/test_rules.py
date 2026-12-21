@@ -1,14 +1,21 @@
 """The YAML is the source of the rates. These tests keep a citation on every figure."""
 
 from decimal import Decimal
+from pathlib import Path
 
 from app.engine.loader import load_rules
+
+STF_URL = (
+    "https://noticias.stf.jus.br/postsnoticias/"
+    "reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-"
+    "que-adia-cobranca-de-novos-tributos/"
+)
 
 
 def test_shipped_rules_carry_a_source_and_an_as_of_date():
     rules = load_rules()
-    assert rules.version == "2026-12-11"
-    assert str(rules.manifest.as_of) == "2026-12-11"
+    assert rules.version == "2026-12-21"
+    assert str(rules.manifest.as_of) == "2026-12-21"
     assert rules.manifest.estimates.source.strip()
     assert rules.manifest.estimates.tcu_source_url.startswith("https://")
     assert rules.manifest.estimates.statutory_review_cap == Decimal("0.265")
@@ -31,6 +38,28 @@ def test_shipped_rules_carry_a_source_and_an_as_of_date():
     assert rules.interstate.source.strip()
     assert rules.regimes.icms_exclusion_source.strip()
     assert rules.regimes.iss_exclusion_source.strip()
+
+
+def test_2027_start_is_postponed_in_the_notes_and_the_rates_stay():
+    rules = load_rules()
+    year = next(item for item in rules.transition.years if item.year == 2027)
+    assert year.cbs.mode == "statutory"
+    assert year.cbs.rate == Decimal("0.104")
+    assert year.ibs.state == Decimal("0.0005")
+    assert year.ibs.municipal == Decimal("0.0005")
+    assert year.pis_cofins is False
+    assert year.ipi is False
+    assert year.selective is True
+    assert year.icms_iss_factor == Decimal("1")
+    assert "1 March 2027" in year.source
+    assert "28 February 2027" in year.source
+    assert "ADIs 8053 and 8071" in year.source
+    assert "1º de março de 2027" in year.source_pt
+    assert "28 de fevereiro de 2027" in year.source_pt
+    assert "ADIs 8053 e 8071" in year.source_pt
+    assert "improrrogável" in year.source_pt
+    manifest = Path("rules/2026-12-21/manifest.yaml").read_text(encoding="utf-8")
+    assert STF_URL in manifest
 
 
 def test_later_years_use_the_2027_cbs_reference_and_keep_the_ibs_estimate():

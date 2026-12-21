@@ -8,7 +8,7 @@ Eduardo de Moraes, a tax lawyer who now works as a senior backend engineer, keep
 
 ## The page
 
-English is the default. Portuguese is a toggle, and so is a dark theme. The heading is the comparison: ICMS, PIS and COFINS as muted chips, then IVA, which is CBS plus IBS. A quiet line under the heading shows when the rules were last updated, from the same date the API reports. The yellow note states that the CBS and IBS reference rates are estimates, names the pair the arithmetic uses, and says the TCU figure is not used.
+English is the default. Portuguese is a toggle, and so is a dark theme. The heading is the comparison: ICMS, PIS and COFINS as muted chips, then IVA, which is CBS plus IBS. A quiet line under the heading shows when the rules were last updated, from the same date the API reports. The yellow note states that CBS, the new IBS rates and the selective tax start on 1 March 2027, that the CBS and IBS reference rates are estimates, names the pair the arithmetic uses, and says the TCU figure is not used.
 
 Standard goods, São Paulo to São Paulo, Lucro Real, R$ 1,000 net.
 
@@ -28,20 +28,22 @@ Standard goods, São Paulo to São Paulo, Lucro Real, R$ 1,000 net.
 | --- | --- |
 | PIS and COFINS (federal) | CBS, federal |
 | ICMS (state) and ISS (municipal) | IBS, shared by states and municipalities |
-| IPI, except a residue for the Manaus Free Zone | mostly extinguished in 2027 |
-| — | Imposto Seletivo, on listed goods and services, from 2027 |
+| IPI, except a residue for the Manaus Free Zone | mostly extinguished on 1 March 2027 |
+| — | Imposto Seletivo, on listed goods and services, from 1 March 2027 |
 
 The replacement is a transition, not a flip. Complementary Law [214/2025](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm) sets the test rates and the phase-out.
 
 | Year | What the statute does |
 | --- | --- |
 | 2026 | CBS 0.9% and state IBS 0.1%. Offset against PIS/COFINS, or waived if the accessory obligations are met. No extra burden. PIS, COFINS, ICMS and ISS stay. |
-| 2027 | PIS, COFINS and IPI end. CBS is 10.4%: the 10.5% reference fixed by Senate Resolution 61/2026, minus 0.1 percentage point (LC 214/2025, art. 347). IBS is 0.05% state plus 0.05% municipal. The selective tax starts. ICMS and ISS stay at full rate. |
+| 2027 | From 1 March 2027, PIS, COFINS and IPI end. CBS is 10.4%: the 10.5% reference fixed by Senate Resolution 61/2026, minus 0.1 percentage point (LC 214/2025, art. 347). IBS is 0.05% state plus 0.05% municipal. The selective tax starts. ICMS and ISS stay at full rate. January and February 2027 stay on the 2026 rules. |
 | 2028 | Same statutory shape as 2027. The Senate has not fixed the 2028 CBS reference, so the estimate is the latest official one: 10.5% from Resolution 61/2026, minus 0.1 percentage point, which is 10.4%, and it stays marked as an estimate. |
 | 2029–2032 | ICMS and ISS fall to 90%, 80%, 70%, then 60% of the rate in force on 31 December 2028. IBS is phased in against the 18.70% estimate. CBS is at the 10.5% reference, held as an estimate. |
 | 2033 | ICMS and ISS are gone. CBS is at the 10.5% reference and IBS at the 18.70% estimate. Both are still estimates. |
 
 The Senate fixed the 2027 CBS reference at 10.5% in Resolution 61 of 10 December 2026, published in the DOU on 11 December 2026. Later years are still estimates. The page says so, in the yellow note, and it shows the date.
+
+On 21 December 2026, [STF Minister Dias Toffoli homologated](https://noticias.stf.jus.br/postsnoticias/reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-que-adia-cobranca-de-novos-tributos/) the agreement in ADIs 8053 and 8071 between the Union, the CGIBS and the confederations CNI, CNA, CNC, CNT and CNS. Collection of CBS, the new IBS rates and the selective tax starts on 1 March 2027, not 1 January. The postponement is exceptional, one-off and cannot be extended, and it does not move the other milestones of the constitutional schedule. January and February 2027 remain a test and adaptation period under the 2026 rules: PIS/Pasep, Cofins, IPI and IOF-Seguros stay due in full through 28 February 2027, alongside ICMS and ISS. The decision has immediate, binding, general effect and is before an extraordinary virtual plenary referendum from 21 December 2026 at 18:00 to 22 December 2026 at 18:00 BRT. The homologation does not treat the postponed rules as unconstitutional and it does not decide the merits. The rates in this tool are unchanged. The 2027 column is the regime from 1 March; it does not describe January and February.
 
 ## What you can ask it
 
@@ -59,7 +61,7 @@ This is the tax debited on one supply. It is not the net burden of a firm that c
 
 ## Where the numbers come from
 
-`rules/2026-12-11/` is the ruleset. Each rate has a citation. The directory name is the version, and it matches `as_of` in `manifest.yaml`. The previous ruleset, `rules/2026-11-13/`, stays in the tree.
+`rules/2026-12-21/` is the ruleset. Each rate has a citation. The directory name is the version, and it matches `as_of` in `manifest.yaml`. The earlier rulesets, `rules/2026-12-11/` and `rules/2026-11-13/`, stay in the tree.
 
 For 2027 the CBS reference is official. [Senate Resolution 61 of 10 December 2026](https://legis.senado.leg.br/norma/44612226/publicacao/44616287), published in the DOU on 11 December 2026 (Seção 1, nº 233, page 4), fixes it at **10.5%**. LC 214/2025, art. 347, then reduces the rate charged in 2027 and 2028 by 0.1 percentage point, so the 2027 standard CBS rate in this tool is **10.4%**. [Agência Senado](https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027) states that standard rate directly. The resolution also sets a 39.7% redutor for purchases by the direct public administration, autarquias and public foundations. That redutor is not modelled: the customer here is a final consumer. The bill page is [PRS 76/2026](https://www25.senado.leg.br/web/atividade/materias/-/materia/176876); a text mirror is on [LegisWeb](https://www.legisweb.com.br/legislacao/?id=505934).
 
@@ -71,7 +73,7 @@ The IBS reference is still **18.70%**. [Resolução CGIBS nº 14, de 29 de julho
 
 The 26.5% figure in the statute is a review cap ([LC 214/2025, art. 475, § 11](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm)), not the rate.
 
-Selective-tax rates for 2027 come from [Provisional Measure 1.399 of 4 November 2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm). Later years keep that rate and are marked as a holding assumption. The statute still requires an escalation for drinks and tobacco from 2029 to 2033, and that escalation has no published number.
+Selective-tax rates for 2027 come from [Provisional Measure 1.399 of 4 November 2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm). The tax starts on 1 March 2027. Later years keep that rate and are marked as a holding assumption. The statute still requires an escalation for drinks and tobacco from 2029 to 2033, and that escalation has no published number.
 
 Modal ICMS rates are the general rate in each state's statute, with the poverty-fund surcharge only where it is part of that general rule (Rio de Janeiro and Sergipe). A product rate, a fuel rate, or a municipal ISS table is a later version.
 
