@@ -1,0 +1,115 @@
+version: "2026-12-22"
+as_of: "2026-12-22"
+currency: BRL
+# The price the user enters is what the supplier keeps before consumption taxes.
+# Legacy "por dentro" taxes are grossed up into the invoice. CBS, IBS and the
+# selective tax are added "por fora": they do not enter their own base
+# (LC 214/2025, art. 12, § 2º, I).
+price_basis: net_before_consumption_taxes
+customer: final_consumer
+goods_origin: domestic
+
+estimates:
+  cbs_reference: "0.105"
+  ibs_reference: "0.1870"
+  combined_reference: "0.2920"
+  source: >-
+    From 2028 the CBS reference estimate is 10.5%, the rate Resolução do
+    Senado Federal nº 61/2026 fixed for 2027. The Senate fixes each year
+    separately and has not fixed 2028 or later, so that figure is the best
+    available estimate, not a rate set for those years. In 2028, LC 214/2025,
+    art. 347, still reduces it by 0.1 percentage point. The IBS reference
+    remains 18.70%, the premise adopted in Resolução CGIBS nº 14, de 29 de
+    julho de 2026 (annex, quadro 2, and the 18.70% used in the calculation
+    memory), in line with the Secretaria Extraordinária da Reforma Tributária
+    projections that resolution cites. No newer official IBS reference was
+    published with RSF 61/2026. The TCU calculation and the Senate debate of
+    9 December 2026 did not fix one. The combined 29.20% is the sum of the
+    10.5% CBS reference and the 18.70% IBS estimate. It is an estimate, not
+    a rate fixed for any year.
+  source_url: >-
+    https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf
+  tcu_cbs_reference: "0.113"
+  tcu_source: >-
+    Tribunal de Contas da União, judgment of 28 October 2026: CBS reference
+    rate of 11.3% sent to the Federal Senate. The Senate fixed the 2027 CBS
+    reference rate at 10.5% via Resolução nº 61/2026, below the TCU figure.
+    The 11.3% figure is not used in the arithmetic. For 2027 the Senate rate
+    is statutory. From 2028 this ruleset uses the Senate's 10.5%, not the TCU
+    figure, as the CBS reference estimate. The TCU number has no paired IBS
+    rate. The 39.7% government-purchases redutor in RSF 61
+    is also not modelled, because this tool assumes the customer is a final
+    consumer, not the public administration.
+  tcu_source_url: >-
+    https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo
+  statutory_review_cap: "0.265"
+  statutory_review_cap_source: >-
+    Lei Complementar nº 214/2025, art. 475, § 11: if the quinquennial review
+    estimates a combined CBS and IBS reference above 26.5%, the Executive must
+    send a bill to bring it back to 26.5% or less. The cap is not itself the
+    rate, and it is not applied in the arithmetic.
+
+sources:
+  lc_214:
+    citation: "Lei Complementar nº 214, de 16 de janeiro de 2025"
+    url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+  ec_132:
+    citation: "Emenda Constitucional nº 132, de 20 de dezembro de 2023"
+    url: "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+  mp_1399:
+    citation: "Medida Provisória nº 1.399, de 4 de novembro de 2026"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm"
+  senate_resolution_22:
+    citation: "Resolução do Senado Federal nº 22, de 19 de maio de 1989"
+    url: "https://www.planalto.gov.br/ccivil_03/congresso/rsf/rsf22-89.htm"
+  rsf_61:
+    citation: "Resolução do Senado Federal nº 61, de 10 de dezembro de 2026"
+    url: "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
+    dou: "DOU de 11/12/2026, Seção 1, nº 233, pág. 4"
+    senate_bill: "https://www25.senado.leg.br/web/atividade/materias/-/materia/176876"
+    mirror: "https://www.legisweb.com.br/legislacao/?id=505934"
+    note: >-
+      Official text on the Senate legislation page. Published in the DOU of
+      11 December 2026, Seção 1, nº 233, page 4. The Imprensa Nacional page
+      viewer does not keep a stable link, and no in.gov.br/web/dou article
+      URL was available. Fixes the 2027 CBS reference rate at 10.5% and the
+      government-purchases redutor at 39.7%. Promulgated from PRS 76/2026.
+      The 39.7% redutor is not modelled: the customer here is a final consumer.
+  stf_adis_8053_8071:
+    citation: >-
+      STF, homologação do acordo nas ADIs 8053 e 8071 pelo ministro Dias
+      Toffoli, noticiada em 21 de dezembro de 2026
+    url: >-
+      https://noticias.stf.jus.br/postsnoticias/reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-que-adia-cobranca-de-novos-tributos/
+    note: >-
+      Minister Dias Toffoli homologated the agreement between the Union, the
+      CGIBS and the confederations CNI, CNA, CNC, CNT and CNS. Collection of
+      CBS, the new IBS rates and the Imposto Seletivo starts on 1 March 2027,
+      not 1 January 2027. The postponement is exceptional, one-off and cannot
+      be extended, and it does not move the other milestones of the
+      constitutional schedule. January and February 2027 remain a test and
+      adaptation period under the 2026 regime: PIS/Pasep, Cofins, IPI and
+      IOF-Seguros stay due in full through 28 February 2027, alongside ICMS
+      and ISS. The decision has immediate, binding, general effect. On the
+      night of 21 December 2026, Justice Flávio Dino requested a destaque
+      in the extraordinary virtual plenary session on ADIs 8053 and 8071,
+      when the vote stood at 3–0 for homologation (Dias Toffoli, Luiz Fux
+      and André Mendonça). The destaque interrupts the virtual session and
+      sends the referendum to the physical plenary, where voting restarts
+      from zero on a date to be scheduled by STF President Edson Fachin;
+      no date has been set. Toffoli's decision postponing the start to
+      1 March 2027 remains in immediate effect. The homologation does
+      not treat the postponed rules as unconstitutional and it does not
+      decide the merits. The rates in this ruleset are unchanged. The 2027
+      column is the regime from 1 March.
+  valor_destaque_plenario_fisico:
+    citation: >-
+      Valor Econômico, 21 de dezembro de 2026: Dino interrompe julgamento
+      sobre adiar reforma tributária, mas homologação está valendo
+    url: >-
+      https://valor.globo.com/legislacao/noticia/2026/12/21/toffoli-e-fux-votam-para-validar-acordo-que-adia-implementacao-da-reforma-tributaria.ghtml
+    note: >-
+      Reports that Justice Flávio Dino requested a destaque during the
+      extraordinary virtual plenary session, sending the referendum of
+      Toffoli's homologation to the physical plenary. The homologation
+      already has immediate effect.
