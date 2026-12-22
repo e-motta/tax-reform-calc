@@ -21,8 +21,11 @@ estimates and are labelled as such. The 2027 CBS rate is statutory:
 percentage point. On 21 December 2026 the STF homologated an agreement
 in ADIs 8053 and 8071 that moves the start of CBS, the new IBS rates and
 the selective tax from 1 January 2027 to 1 March 2027. January and
-February 2027 stay on the 2026 rules. The annual figures are unchanged
-and describe the regime from 1 March.
+February 2027 stay on the 2026 rules. The homologation has immediate
+effect. After a destaque by Justice Flávio Dino on the night of
+21 December 2026, the plenary referendum moved to the physical plenary,
+with no date set. The annual figures are unchanged and describe the
+regime from 1 March.
 
 This is one taxable supply, with no input credit. It is a comparison of the
 tax debited on the operation, not a filing tool.

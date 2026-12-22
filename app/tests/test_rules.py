@@ -10,12 +10,17 @@ STF_URL = (
     "reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-"
     "que-adia-cobranca-de-novos-tributos/"
 )
+VALOR_URL = (
+    "https://valor.globo.com/legislacao/noticia/2026/12/21/"
+    "toffoli-e-fux-votam-para-validar-acordo-que-adia-implementacao-da-"
+    "reforma-tributaria.ghtml"
+)
 
 
 def test_shipped_rules_carry_a_source_and_an_as_of_date():
     rules = load_rules()
-    assert rules.version == "2026-12-21"
-    assert str(rules.manifest.as_of) == "2026-12-21"
+    assert rules.version == "2026-12-22"
+    assert str(rules.manifest.as_of) == "2026-12-22"
     assert rules.manifest.estimates.source.strip()
     assert rules.manifest.estimates.tcu_source_url.startswith("https://")
     assert rules.manifest.estimates.statutory_review_cap == Decimal("0.265")
@@ -54,12 +59,23 @@ def test_2027_start_is_postponed_in_the_notes_and_the_rates_stay():
     assert "1 March 2027" in year.source
     assert "28 February 2027" in year.source
     assert "ADIs 8053 and 8071" in year.source
+    assert "physical plenary" in year.source
+    assert "Flávio Dino" in year.source
+    assert "no date has been set" in year.source
+    assert "virtual plenary referendum from 21 December" not in year.source
     assert "1º de março de 2027" in year.source_pt
     assert "28 de fevereiro de 2027" in year.source_pt
     assert "ADIs 8053 e 8071" in year.source_pt
     assert "improrrogável" in year.source_pt
-    manifest = Path("rules/2026-12-21/manifest.yaml").read_text(encoding="utf-8")
+    assert "Plenário físico" in year.source_pt
+    assert "Flávio Dino" in year.source_pt
+    assert "ainda não" in year.source_pt
+    assert "Plenário virtual extraordinário, das 18h" not in year.source_pt
+    manifest = Path("rules/2026-12-22/manifest.yaml").read_text(encoding="utf-8")
     assert STF_URL in manifest
+    assert VALOR_URL in manifest
+    assert "physical plenary" in manifest
+    assert "virtual plenary referendum from 21 December" not in manifest
 
 
 def test_later_years_use_the_2027_cbs_reference_and_keep_the_ibs_estimate():

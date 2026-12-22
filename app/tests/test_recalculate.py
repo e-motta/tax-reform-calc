@@ -23,7 +23,7 @@ def test_apply_matches_a_direct_calculation():
     )
     result = apply(command, rules)
     assert result.category_id == "medicines"
-    assert result.rules_version == "2026-12-21"
+    assert result.rules_version == "2026-12-22"
     assert len(result.years) == 8
 
 

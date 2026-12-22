@@ -4,6 +4,8 @@ import { state } from "../state.js";
 
 const STF_URL =
   "https://noticias.stf.jus.br/postsnoticias/reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-que-adia-cobranca-de-novos-tributos/";
+const VALOR_URL =
+  "https://valor.globo.com/legislacao/noticia/2026/12/21/toffoli-e-fux-votam-para-validar-acordo-que-adia-implementacao-da-reforma-tributaria.ghtml";
 const RSF_URL = "https://legis.senado.leg.br/norma/44612226/publicacao/44616287";
 
 function link(href, text) {
@@ -30,7 +32,11 @@ export function renderNotice() {
     );
     postponement.append(link(STF_URL, "nota do STF"));
     postponement.append(
-      "). A cobrança da CBS, a aplicação das novas alíquotas do IBS e o Imposto Seletivo começam em 1º de março de 2027, e não em 1º de janeiro. O adiamento é excepcional, único e improrrogável e não altera os demais marcos da transição. Janeiro e fevereiro de 2027 seguem como período de teste e adaptação sob o regime de 2026: PIS/Pasep, Cofins, IPI e IOF-Seguros continuam devidos por inteiro até 28 de fevereiro de 2027, junto com o ICMS e o ISS. A decisão tem eficácia imediata, efeitos vinculantes e alcance geral, e está em referendo do Plenário virtual extraordinário, das 18h de 21 de dezembro de 2026 às 18h de 22 de dezembro de 2026 (horário de Brasília). A homologação não reconhece a inconstitucionalidade das normas nem julga o mérito. As alíquotas não mudaram. A coluna de 2027 mostra o regime a partir de 1º de março.",
+      "). A cobrança da CBS, a aplicação das novas alíquotas do IBS e o Imposto Seletivo começam em 1º de março de 2027, e não em 1º de janeiro. O adiamento é excepcional, único e improrrogável e não altera os demais marcos da transição. Janeiro e fevereiro de 2027 seguem como período de teste e adaptação sob o regime de 2026: PIS/Pasep, Cofins, IPI e IOF-Seguros continuam devidos por inteiro até 28 de fevereiro de 2027, junto com o ICMS e o ISS. A decisão tem eficácia imediata, efeitos vinculantes e alcance geral. Na noite de 21 de dezembro de 2026, o ministro Flávio Dino pediu destaque na sessão extraordinária do Plenário virtual, quando o placar estava 3 a 0 pela homologação (Dias Toffoli, Luiz Fux e André Mendonça). O destaque interrompe a sessão virtual e leva o referendo ao Plenário físico, com a votação reiniciada do zero, em data a ser marcada pelo presidente do STF, ministro Edson Fachin; ainda não há data (",
+    );
+    postponement.append(link(VALOR_URL, "Valor Econômico"));
+    postponement.append(
+      "). A decisão de Toffoli permanece em vigor de imediato: o início em 1º de março de 2027 continua valendo. A homologação não reconhece a inconstitucionalidade das normas nem julga o mérito. As alíquotas não mudaram. A coluna de 2027 mostra o regime a partir de 1º de março.",
     );
     rates.append("A CBS de 2027 já tem alíquota oficial. A ");
     rates.append(link(RSF_URL, "Resolução do Senado nº 61/2026"));
@@ -49,7 +55,11 @@ export function renderNotice() {
     );
     postponement.append(link(STF_URL, "STF release"));
     postponement.append(
-      "). Collection of CBS, the new IBS rates and the selective tax starts on 1 March 2027, not 1 January. The postponement is exceptional, one-off and cannot be extended, and it does not move the other milestones of the transition. January and February 2027 remain a test and adaptation period under the 2026 rules: PIS/Pasep, Cofins, IPI and IOF-Seguros stay due in full through 28 February 2027, alongside ICMS and ISS. The decision has immediate, binding, general effect, and it is before an extraordinary virtual plenary referendum from 21 December 2026 at 18:00 to 22 December 2026 at 18:00 BRT. The homologation does not treat the postponed rules as unconstitutional and it does not decide the merits. The rates are unchanged. The 2027 column is the regime from 1 March.",
+      "). Collection of CBS, the new IBS rates and the selective tax starts on 1 March 2027, not 1 January. The postponement is exceptional, one-off and cannot be extended, and it does not move the other milestones of the transition. January and February 2027 remain a test and adaptation period under the 2026 rules: PIS/Pasep, Cofins, IPI and IOF-Seguros stay due in full through 28 February 2027, alongside ICMS and ISS. The decision has immediate, binding, general effect. On the night of 21 December 2026, Justice Flávio Dino requested a destaque in the extraordinary virtual plenary session, when the vote stood at 3–0 for homologation (Dias Toffoli, Luiz Fux and André Mendonça). The destaque interrupts the virtual session and sends the referendum to the physical plenary, where voting restarts from zero on a date to be scheduled by STF President Edson Fachin; no date has been set (",
+    );
+    postponement.append(link(VALOR_URL, "Valor Econômico"));
+    postponement.append(
+      "). Toffoli's decision remains in immediate effect: the 1 March 2027 start still applies. The homologation does not treat the postponed rules as unconstitutional and it does not decide the merits. The rates are unchanged. The 2027 column is the regime from 1 March.",
     );
     rates.append("The 2027 CBS rate is now official. ");
     rates.append(link(RSF_URL, "Senate Resolution 61/2026"));
