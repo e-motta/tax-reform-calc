@@ -19,8 +19,8 @@ VALOR_URL = (
 
 def test_shipped_rules_carry_a_source_and_an_as_of_date():
     rules = load_rules()
-    assert rules.version == "2026-12-22"
-    assert str(rules.manifest.as_of) == "2026-12-22"
+    assert rules.version == "2026-12-29"
+    assert str(rules.manifest.as_of) == "2026-12-29"
     assert rules.manifest.estimates.source.strip()
     assert rules.manifest.estimates.tcu_source_url.startswith("https://")
     assert rules.manifest.estimates.statutory_review_cap == Decimal("0.265")
@@ -71,7 +71,7 @@ def test_2027_start_is_postponed_in_the_notes_and_the_rates_stay():
     assert "Flávio Dino" in year.source_pt
     assert "ainda não" in year.source_pt
     assert "Plenário virtual extraordinário, das 18h" not in year.source_pt
-    manifest = Path("rules/2026-12-22/manifest.yaml").read_text(encoding="utf-8")
+    manifest = Path("rules/2026-12-29/manifest.yaml").read_text(encoding="utf-8")
     assert STF_URL in manifest
     assert VALOR_URL in manifest
     assert "physical plenary" in manifest
@@ -85,3 +85,52 @@ def test_later_years_use_the_2027_cbs_reference_and_keep_the_ibs_estimate():
     assert estimates.combined_reference == Decimal("0.2920")
     assert estimates.tcu_cbs_reference == Decimal("0.113")
     assert estimates.cbs_reference != estimates.tcu_cbs_reference
+
+
+STF_ADI_7972_URL = (
+    "https://noticias.stf.jus.br/postsnoticias/"
+    "stf-invalida-regras-de-sergipe-sobre-adicional-de-icms-para-combate-a-pobreza/"
+)
+ALESE_PL_246_URL = (
+    "https://al.se.leg.br/"
+    "aprovado-projeto-que-atualiza-aliquota-geral-do-icms-em-sergipe/"
+)
+ALESE_PL_248_URL = (
+    "https://al.se.leg.br/"
+    "deputados-aprovam-pl-que-define-produtos-e-servicos-com-adicional-de-icms-"
+    "para-o-combate-a-pobreza/"
+)
+
+
+def test_sergipe_carries_a_2027_notice_about_the_surcharge_uncertainty():
+    rules = load_rules()
+    sergipe = rules.state("SE")
+    assert sergipe is not None
+    assert sergipe.internal_rate == Decimal("0.19")
+    assert sergipe.generalized_surcharge is not None
+    assert sergipe.generalized_surcharge.rate == Decimal("0.01")
+    assert sergipe.notice_2027 is not None
+    notice = sergipe.notice_2027
+    assert "ADI 7972" in notice.en
+    assert "1 January 2027" in notice.en
+    assert "1 April 2027" in notice.en
+    assert "PL 246/2026" in notice.en
+    assert "PL 248/2026" in notice.en
+    assert "19%" in notice.en
+    assert "20.5%" in notice.en
+    assert "keeps the rates unchanged" in notice.en
+    assert "ADI 7972" in notice.pt
+    assert "1º de janeiro de 2027" in notice.pt
+    assert "1º de abril de 2027" in notice.pt
+    assert "PL 246/2026" in notice.pt
+    assert "PL 248/2026" in notice.pt
+    assert "19%" in notice.pt
+    assert "20,5%" in notice.pt
+    assert "mantém as alíquotas inalteradas" in notice.pt
+    assert STF_ADI_7972_URL in notice.source_urls
+    assert ALESE_PL_246_URL in notice.source_urls
+    assert ALESE_PL_248_URL in notice.source_urls
+    manifest = Path("rules/2026-12-29/manifest.yaml").read_text(encoding="utf-8")
+    assert STF_ADI_7972_URL in manifest
+    assert ALESE_PL_246_URL in manifest
+    assert ALESE_PL_248_URL in manifest

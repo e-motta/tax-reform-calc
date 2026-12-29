@@ -12,8 +12,8 @@ def test_health_reports_the_rules_version():
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["rules_version"] == "2026-12-22"
-    assert body["rules_as_of"] == "2026-12-22"
+    assert body["rules_version"] == "2026-12-29"
+    assert body["rules_as_of"] == "2026-12-29"
 
 
 def test_rules_catalogue_is_bilingual_and_marks_simples():
@@ -219,3 +219,28 @@ def test_iss_rate_ignored_for_goods():
     assert len(iss_lines) == 0
     assert "iss_scenario" not in body["assumptions"]
     assert "iss_custom" not in body["assumptions"]
+
+
+def test_rules_exposes_sergipe_2027_notice():
+    """The rules endpoint exposes Sergipe's 2027 notice."""
+    response = client.get("/api/rules")
+    assert response.status_code == 200
+    body = response.json()
+    states = {item["uf"]: item for item in body["states"]}
+    se = states["SE"]
+    assert se["notice_2027"] is not None
+    assert "ADI 7972" in se["notice_2027"]["en"]
+    assert "ADI 7972" in se["notice_2027"]["pt"]
+    assert len(se["notice_2027"]["source_urls"]) >= 3
+    sp = states["SP"]
+    assert sp["notice_2027"] is None
+
+
+def test_openapi_includes_sergipe_note():
+    """OpenAPI description mentions the Sergipe ADI 7972 situation."""
+    response = client.get("/openapi.json")
+    assert response.status_code == 200
+    spec = response.json()
+    description = spec["info"]["description"]
+    assert "ADI 7972" in description
+    assert "Sergipe" in description

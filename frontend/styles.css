@@ -410,6 +410,27 @@ summary { cursor: pointer; color: var(--ink); }
 
 details ul { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); }
 
+.state-notice {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--danger);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.state-notice p { margin: 0; }
+
+.state-notice p + p { margin-top: 0.5rem; }
+
+.state-notice a { color: inherit; }
+
+.state-notice-links {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .colophon {
   margin-top: 1.6rem;
   display: flex;

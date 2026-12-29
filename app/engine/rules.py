@@ -98,6 +98,12 @@ class Surcharge(BaseModel):
     source: str
 
 
+class StateNotice(BaseModel):
+    en: str
+    pt: str
+    source_urls: list[str]
+
+
 class StateRate(BaseModel):
     uf: str
     name_en: str
@@ -106,6 +112,7 @@ class StateRate(BaseModel):
     internal_rate: Decimal
     source: str
     generalized_surcharge: Surcharge | None = None
+    notice_2027: StateNotice | None = None
 
 
 class StatesFile(BaseModel):

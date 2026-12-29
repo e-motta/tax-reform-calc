@@ -108,12 +108,19 @@ class CategoryOut(BaseModel):
     iss_scenario_rate: Decimal | None = None
 
 
+class StateNoticeOut(BaseModel):
+    en: str
+    pt: str
+    source_urls: list[str]
+
+
 class StateOut(BaseModel):
     uf: str
     name_en: str
     name_pt: str
     internal_rate: Decimal
     generalized_surcharge: Decimal
+    notice_2027: StateNoticeOut | None = None
 
 
 class RegimeOut(BaseModel):

@@ -27,6 +27,14 @@ effect. After a destaque by Justice Flávio Dino on the night of
 with no date set. The annual figures are unchanged and describe the
 regime from 1 March.
 
+**Sergipe in 2027.** STF ruled in ADI 7972 (released 24 December 2026) that
+a law, not a decree, must list the goods and services that bear the 1pp
+surcharge, with effect from 1 January 2027. The Assembly approved bills on
+22 December 2026 to list them and to raise the general rate to 20.5%, both
+with effects from 1 April 2027, but as of 29 December 2026 no sanction had
+been confirmed. The calculator keeps Sergipe at 19% plus 1% and shows a
+notice when 2027 is selected for a Sergipe operation.
+
 This is one taxable supply, with no input credit. It is a comparison of the
 tax debited on the operation, not a filing tool.
 """

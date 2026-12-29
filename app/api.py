@@ -19,6 +19,7 @@ from app.schemas import (
     HealthOut,
     RegimeOut,
     RulesOut,
+    StateNoticeOut,
     StateOut,
 )
 
@@ -70,6 +71,15 @@ def read_rules(request: Request) -> RulesOut:
                     item.generalized_surcharge.rate
                     if item.generalized_surcharge is not None
                     else 0
+                ),
+                notice_2027=(
+                    StateNoticeOut(
+                        en=item.notice_2027.en,
+                        pt=item.notice_2027.pt,
+                        source_urls=item.notice_2027.source_urls,
+                    )
+                    if item.notice_2027 is not None
+                    else None
                 ),
             )
             for item in rules.states.states

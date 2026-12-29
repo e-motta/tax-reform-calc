@@ -1,0 +1,219 @@
+# Year-by-year transition. Statutory rates are stored here. Reference-rate
+# years point at manifest.estimates and are marked estimated by the engine.
+#
+# ICMS and ISS: LC 214/2025, art. 501 (new art. 31-A of LC 87/1996) and art. 508
+# (new art. 8º-B of LC 116/2003). Rates in force on 31 December 2028 are reduced
+# by 10% in 2029, 20% in 2030, 30% in 2031 and 40% in 2032, including the
+# interstate rates of Senate Resolutions 22/1989 and 13/2012. Both taxes are
+# extinguished in 2033.
+#
+# The IBS fractions from 2029 are the revenue-replacement slices in LC 214/2025,
+# arts. 361 to 365 (10%, 20%, 30%, 40%, then the full reference in 2033). Applying
+# those slices to a single estimated full reference rate is a projection: the
+# Senate fixes each year's reference rate only in the previous year (art. 349).
+#
+# On 21 December 2026 STF Minister Dias Toffoli homologated the agreement in
+# ADIs 8053 and 8071. Collection of CBS, the new IBS rates and the selective
+# tax starts on 1 March 2027, not 1 January. January and February 2027 stay
+# under the 2026 regime. The postponement does not change any rate in this
+# file, or any later milestone. The 2027 row is the regime from 1 March.
+# On the night of 21 December 2026 Justice Flávio Dino requested a destaque
+# in the extraordinary virtual plenary session. The referendum moved to the
+# physical plenary, with no date set. Toffoli's decision remains in
+# immediate effect.
+years:
+  - year: 2026
+    pis_cofins: true
+    ipi: true
+    icms_iss_factor: "1"
+    selective: false
+    offset_test_tax_against_pis_cofins: true
+    cbs:
+      mode: statutory
+      rate: "0.009"
+    ibs:
+      mode: statutory
+      state: "0.001"
+      municipal: "0"
+    source: >-
+      LC 214/2025, arts. 343, 346 and 348. IBS is a state rate of 0.1% only.
+      CBS is 0.9%. Amounts actually collected are offset against PIS/COFINS,
+      and collection is waived for taxpayers who meet the accessory obligations
+      (art. 348, § 1º), while PIS/COFINS stay due in full (§ 2º). There is no
+      extra burden.
+    source_pt: >-
+      LC 214/2025, arts. 343, 346 e 348. Em 2026 o IBS é apenas a alíquota
+      estadual de 0,1% e a CBS é de 0,9%. O que for arrecadado compensa com o
+      PIS e a COFINS, e a cobrança fica dispensada para quem cumprir as
+      obrigações acessórias (art. 348, § 1º). O PIS e a COFINS seguem devidos
+      por inteiro (§ 2º). Não há acréscimo de carga.
+  - year: 2027
+    pis_cofins: false
+    ipi: false
+    icms_iss_factor: "1"
+    selective: true
+    offset_test_tax_against_pis_cofins: false
+    cbs:
+      mode: statutory
+      rate: "0.104"
+    ibs:
+      mode: statutory
+      state: "0.0005"
+      municipal: "0.0005"
+    source: >-
+      RSF 61/2026 and LC 214/2025, arts. 344 and 347, for the rates. On
+      21 December 2026 STF Minister Dias Toffoli homologated the agreement in
+      ADIs 8053 and 8071 (the Union, the CGIBS, CNI, CNA, CNC, CNT and CNS).
+      Collection of CBS, the new IBS rates and the selective tax starts on
+      1 March 2027, not 1 January. The postponement is exceptional, one-off
+      and cannot be extended, and it does not move the other milestones of
+      the constitutional schedule. January and February 2027 stay a test and
+      adaptation period under the 2026 rules: PIS/Pasep, Cofins, IPI and
+      IOF-Seguros remain due in full through 28 February 2027, alongside ICMS
+      and ISS. The decision has immediate, binding, general effect. On the
+      night of 21 December 2026, Justice Flávio Dino requested a destaque
+      in the extraordinary virtual plenary session, when the vote stood at
+      3–0 for homologation (Dias Toffoli, Luiz Fux and André Mendonça).
+      The destaque interrupts the virtual session and sends the referendum
+      to the physical plenary, where voting restarts from zero on a date
+      to be scheduled by STF President Edson Fachin; no date has been set.
+      Toffoli's decision postponing the start to 1 March 2027 remains in
+      immediate effect. It does not find the postponed rules
+      unconstitutional and it does not decide the merits.
+      This column is the regime from 1 March, and the rates are unchanged:
+      CBS is 10.4% (the 10.5% reference fixed by RSF 61/2026 minus 0.1
+      percentage point, LC 214, art. 347), IBS is 0.05% state plus 0.05%
+      municipal, and the selective tax applies. IPI remains only for goods
+      that compete with the Manaus Free Zone, which this ruleset does not
+      model.
+    source_pt: >-
+      RSF 61/2026 e LC 214/2025, arts. 344 e 347, quanto às alíquotas. Em
+      21 de dezembro de 2026, o ministro Dias Toffoli, do STF, homologou o
+      acordo nas ADIs 8053 e 8071 (União, CGIBS, CNI, CNA, CNC, CNT e CNS).
+      A cobrança da CBS, a aplicação das novas alíquotas do IBS e o Imposto
+      Seletivo começam em 1º de março de 2027, e não em 1º de janeiro. O
+      adiamento é excepcional, único e improrrogável e não altera os demais
+      marcos do cronograma constitucional. Janeiro e fevereiro de 2027
+      seguem como período de teste e adaptação sob o regime de 2026:
+      PIS/Pasep, Cofins, IPI e IOF-Seguros continuam devidos por inteiro até
+      28 de fevereiro de 2027, junto com o ICMS e o ISS. A decisão tem
+      eficácia imediata, efeitos vinculantes e alcance geral. Na noite de
+      21 de dezembro de 2026, o ministro Flávio Dino pediu destaque na
+      sessão extraordinária do Plenário virtual, quando o placar estava
+      3 a 0 pela homologação (Dias Toffoli, Luiz Fux e André Mendonça).
+      O destaque interrompe a sessão virtual e leva o referendo ao
+      Plenário físico, com a votação reiniciada do zero, em data a ser
+      marcada pelo presidente do STF, ministro Edson Fachin; ainda não
+      há data. A decisão de Toffoli, que adia o início para 1º de março
+      de 2027, permanece em vigor de imediato. A homologação não
+      reconhece a inconstitucionalidade das normas nem julga o mérito.
+      Esta coluna é o regime a partir de 1º de
+      março, e as alíquotas não mudaram: a CBS é de 10,4% (a referência de
+      10,5% fixada pela RSF 61/2026 menos 0,1 ponto percentual, LC 214,
+      art. 347), o IBS é 0,05% estadual e 0,05% municipal, e incide o
+      Imposto Seletivo. O IPI permanece só para bens que concorrem com a
+      Zona Franca de Manaus, hipótese fora desta versão.
+  - year: 2028
+    pis_cofins: false
+    ipi: false
+    icms_iss_factor: "1"
+    selective: true
+    offset_test_tax_against_pis_cofins: false
+    cbs:
+      mode: reference_minus_points
+      points: "0.001"
+    ibs:
+      mode: statutory
+      state: "0.0005"
+      municipal: "0.0005"
+    source: >-
+      LC 214/2025, arts. 344 and 347. IBS keeps the 2027 statutory test rates.
+      The Senate has not fixed the 2028 CBS reference. This ruleset uses the
+      latest official reference, 10.5% from RSF 61/2026, as the estimate, then
+      subtracts 0.1 percentage point. The CBS shown here is 10.4% and stays
+      marked as an estimate.
+    source_pt: >-
+      LC 214/2025, arts. 344 e 347. O IBS mantém as alíquotas de teste de 2027.
+      O Senado ainda não fixou a referência da CBS de 2028. Esta versão usa a
+      última referência oficial, 10,5% da RSF 61/2026, como estimativa, e
+      desconta 0,1 ponto percentual. A CBS mostrada aqui é de 10,4% e continua
+      marcada como estimativa.
+  - year: 2029
+    pis_cofins: false
+    ipi: false
+    icms_iss_factor: "0.9"
+    selective: true
+    offset_test_tax_against_pis_cofins: false
+    cbs:
+      mode: reference
+    ibs:
+      mode: reference_fraction
+      fraction: "0.10"
+    source: >-
+      LC 214/2025, arts. 361, 501 and 508. ICMS and ISS at 90% of the rates in
+      force on 31 December 2028. CBS at the 10.5% reference fixed for 2027 by
+      RSF 61/2026, held as an estimate because the Senate has not fixed this
+      year. IBS projected at 10% of the estimated full reference.
+    source_pt: >-
+      LC 214/2025, arts. 361, 501 e 508. ICMS e ISS a 90% das alíquotas vigentes
+      em 31 de dezembro de 2028. CBS na referência de 10,5% fixada para 2027
+      pela RSF 61/2026, mantida como estimativa porque o Senado ainda não fixou
+      este ano. IBS estimado em 10% da alíquota cheia.
+  - year: 2030
+    pis_cofins: false
+    ipi: false
+    icms_iss_factor: "0.8"
+    selective: true
+    offset_test_tax_against_pis_cofins: false
+    cbs:
+      mode: reference
+    ibs:
+      mode: reference_fraction
+      fraction: "0.20"
+    source: "LC 214/2025, arts. 362, 501 and 508. ICMS and ISS at 80%. IBS projected at 20% of the estimated full reference."
+    source_pt: "LC 214/2025, arts. 362, 501 e 508. ICMS e ISS a 80%. IBS estimado em 20% da alíquota cheia."
+  - year: 2031
+    pis_cofins: false
+    ipi: false
+    icms_iss_factor: "0.7"
+    selective: true
+    offset_test_tax_against_pis_cofins: false
+    cbs:
+      mode: reference
+    ibs:
+      mode: reference_fraction
+      fraction: "0.30"
+    source: "LC 214/2025, arts. 363, 501 and 508. ICMS and ISS at 70%. IBS projected at 30% of the estimated full reference."
+    source_pt: "LC 214/2025, arts. 363, 501 e 508. ICMS e ISS a 70%. IBS estimado em 30% da alíquota cheia."
+  - year: 2032
+    pis_cofins: false
+    ipi: false
+    icms_iss_factor: "0.6"
+    selective: true
+    offset_test_tax_against_pis_cofins: false
+    cbs:
+      mode: reference
+    ibs:
+      mode: reference_fraction
+      fraction: "0.40"
+    source: "LC 214/2025, arts. 364, 501 and 508. ICMS and ISS at 60%. IBS projected at 40% of the estimated full reference."
+    source_pt: "LC 214/2025, arts. 364, 501 e 508. ICMS e ISS a 60%. IBS estimado em 40% da alíquota cheia."
+  - year: 2033
+    pis_cofins: false
+    ipi: false
+    icms_iss_factor: "0"
+    selective: true
+    offset_test_tax_against_pis_cofins: false
+    cbs:
+      mode: reference
+    ibs:
+      mode: reference_fraction
+      fraction: "1"
+    source: >-
+      LC 214/2025, art. 365, and EC 132/2023. ICMS and ISS are extinguished.
+      CBS and IBS at the full reference rates. From 2033 the art. 12, § 2º, V
+      exclusion of the old taxes is spent, because those taxes no longer exist.
+    source_pt: >-
+      LC 214/2025, art. 365, e EC 132/2023. ICMS e ISS extintos. CBS e IBS nas
+      alíquotas de referência cheias. De 2033 em diante, a exclusão do art. 12,
+      § 2º, V, deixa de se aplicar, porque os tributos antigos já não existem.

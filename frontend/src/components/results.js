@@ -73,6 +73,11 @@ export function renderResult() {
   source.textContent = state.lang === "pt" ? selected.source_pt : selected.source;
   root.append(source);
 
+  const stateNotice = renderStateNotice(selected.year);
+  if (stateNotice) {
+    root.append(stateNotice);
+  }
+
   const details = document.createElement("details");
   const summary = document.createElement("summary");
   summary.textContent = text.how;
@@ -144,4 +149,39 @@ function tableFor(year) {
   table.append(head, body);
   wrap.append(table);
   return wrap;
+}
+
+function renderStateNotice(selectedYear) {
+  if (selectedYear !== 2027) return null;
+  const result = state.result;
+  if (!result) return null;
+  const originUf = result.origin_uf;
+  const destUf = result.destination_uf;
+  const taxingUf = result.interstate ? destUf : originUf;
+  const stateData = state.catalogue?.states?.find((s) => s.uf === taxingUf);
+  if (!stateData?.notice_2027) return null;
+  const notice = stateData.notice_2027;
+  const text = state.lang === "pt" ? notice.pt : notice.en;
+  const aside = document.createElement("aside");
+  aside.className = "state-notice";
+  const p = document.createElement("p");
+  p.textContent = text;
+  aside.append(p);
+  if (notice.source_urls?.length > 0) {
+    const links = document.createElement("p");
+    links.className = "state-notice-links";
+    const prefix = state.lang === "pt" ? "Fontes: " : "Sources: ";
+    links.append(prefix);
+    notice.source_urls.forEach((url, i) => {
+      if (i > 0) links.append(", ");
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = `[${i + 1}]`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      links.append(a);
+    });
+    aside.append(links);
+  }
+  return aside;
 }
