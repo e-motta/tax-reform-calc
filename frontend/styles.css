@@ -404,7 +404,7 @@ tr.total td { font-weight: 600; border-bottom: 0; }
 
 .source { margin: 0.8rem 0 0; }
 
-.disclaimer {
+.caveats {
   margin: 0.65rem 0 0;
   padding: 0.5rem 0.65rem;
   background: var(--bg);
@@ -413,6 +413,15 @@ tr.total td { font-weight: 600; border-bottom: 0; }
   font-size: 0.82rem;
   line-height: 1.45;
 }
+
+.caveats p { margin: 0; }
+
+.caveats ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.caveats li { margin: 0.15rem 0; }
 
 details { margin-top: 0.9rem; }
 
