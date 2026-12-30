@@ -33,6 +33,7 @@ export const pt = {
   total: "Total dos tributos",
   estimate: "estimativa",
   how: "Como o número foi calculado",
+  disclaimer: "Os cálculos são estimativas e podem sofrer alterações conforme leis estaduais que modifiquem alíquotas de ICMS ou adicionais.",
   regimes: {
     lucro_real: "Lucro Real",
     lucro_presumido: "Lucro Presumido",

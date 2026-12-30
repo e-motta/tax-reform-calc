@@ -404,6 +404,16 @@ tr.total td { font-weight: 600; border-bottom: 0; }
 
 .source { margin: 0.8rem 0 0; }
 
+.disclaimer {
+  margin: 0.65rem 0 0;
+  padding: 0.5rem 0.65rem;
+  background: var(--bg);
+  border-left: 3px solid var(--muted);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
 details { margin-top: 0.9rem; }
 
 summary { cursor: pointer; color: var(--ink); }

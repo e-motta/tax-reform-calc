@@ -33,6 +33,7 @@ export const en = {
   total: "Total tax",
   estimate: "estimate",
   how: "How this number was built",
+  disclaimer: "These calculations are estimates and may change, for example due to state laws that modify ICMS rates or surcharges.",
   regimes: {
     lucro_real: "Lucro Real",
     lucro_presumido: "Lucro Presumido",
