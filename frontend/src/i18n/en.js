@@ -33,6 +33,15 @@ export const en = {
   total: "Total tax",
   estimate: "estimate",
   how: "How this number was built",
+  caveats: {
+    icms: "The calculation uses the state's general ICMS rate and does not consider product-specific rates, tax benefits, tax substitution or specific surcharges, and may change through state laws.",
+    ibs: "The calculation uses the IBS reference rate; each state, the Federal District and each municipality may set a different rate by its own law (LC 214/2025, art. 14), subject to a legal floor (art. 371).",
+    pisCofinsGoods: "The calculation uses the standard PIS and COFINS rates of the regime and does not consider exceptions such as the single-phase regime or zero rates.",
+    pisCofinsServices: "The calculation uses the standard PIS and COFINS rates of the regime and does not consider activity-specific exceptions.",
+    selective2027: "The selective-tax rate comes from Provisional Measure 1.399/2026, which still depends on conversion into law by Congress.",
+    selectiveAfter2027: "The selective-tax rate comes from Provisional Measure 1.399/2026, which depends on conversion into law; from 2028 the 2027 rate is carried forward as an estimate.",
+    credits: "The result is the tax on a single sale to a final consumer, without deducting input credits.",
+  },
   regimes: {
     lucro_real: "Lucro Real",
     lucro_presumido: "Lucro Presumido",

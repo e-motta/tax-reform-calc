@@ -33,6 +33,15 @@ export const pt = {
   total: "Total dos tributos",
   estimate: "estimativa",
   how: "Como o número foi calculado",
+  caveats: {
+    icms: "O cálculo usa a alíquota interna geral de ICMS do estado e não considera alíquotas por produto, benefícios fiscais, substituição tributária ou adicionais específicos, e pode ser alterado por leis estaduais.",
+    ibs: "O cálculo usa a alíquota de referência do IBS; cada estado, o DF e cada município pode fixar alíquota diferente por lei própria (LC 214/2025, art. 14), respeitado o piso legal (art. 371).",
+    pisCofinsGoods: "O cálculo usa as alíquotas-padrão de PIS e COFINS do regime e não considera exceções como o regime monofásico ou alíquotas zero.",
+    pisCofinsServices: "O cálculo usa as alíquotas-padrão de PIS e COFINS do regime e não considera exceções específicas da atividade.",
+    selective2027: "A alíquota do Imposto Seletivo vem da MP nº 1.399/2026, que ainda depende de conversão em lei pelo Congresso.",
+    selectiveAfter2027: "A alíquota do Imposto Seletivo vem da MP nº 1.399/2026, que depende de conversão em lei; a partir de 2028, a alíquota de 2027 é mantida como estimativa.",
+    credits: "O resultado é o tributo sobre uma única venda ao consumidor final, sem dedução de créditos das entradas.",
+  },
   regimes: {
     lucro_real: "Lucro Real",
     lucro_presumido: "Lucro Presumido",

@@ -73,6 +73,26 @@ export function renderResult() {
   source.textContent = state.lang === "pt" ? selected.source_pt : selected.source;
   root.append(source);
 
+  const caveats = buildCaveats(selected, result.supply, text);
+  if (caveats.length > 0) {
+    const caveatsBlock = document.createElement("div");
+    caveatsBlock.className = "caveats";
+    if (caveats.length === 1) {
+      const p = document.createElement("p");
+      p.textContent = caveats[0];
+      caveatsBlock.append(p);
+    } else {
+      const ul = document.createElement("ul");
+      for (const caveat of caveats) {
+        const li = document.createElement("li");
+        li.textContent = caveat;
+        ul.append(li);
+      }
+      caveatsBlock.append(ul);
+    }
+    root.append(caveatsBlock);
+  }
+
   const details = document.createElement("details");
   const summary = document.createElement("summary");
   summary.textContent = text.how;
@@ -144,4 +164,53 @@ function tableFor(year) {
   table.append(head, body);
   wrap.append(table);
   return wrap;
+}
+
+function buildCaveats(year, supply, text) {
+  const caveats = [];
+  const lines = year.lines;
+  const lineAmount = (code) => {
+    const line = lines.find((l) => l.code === code);
+    return line ? Number(line.amount) : 0;
+  };
+  const hasLineWithAmount = (predicate) =>
+    lines.some((l) => predicate(l.code) && Number(l.amount) > 0);
+
+  const hasIcmsOrSurcharge = hasLineWithAmount(
+    (code) => code.startsWith("icms") || code === "fcp"
+  );
+  if (hasIcmsOrSurcharge) {
+    caveats.push(text.caveats.icms);
+  }
+
+  const ibsAmount =
+    lineAmount("ibs") + lineAmount("ibs_state") + lineAmount("ibs_municipal");
+  if (year.year >= 2029 && ibsAmount > 0) {
+    caveats.push(text.caveats.ibs);
+  }
+
+  const hasPisCofins =
+    lineAmount("pis") > 0 || lineAmount("cofins") > 0;
+  if (hasPisCofins) {
+    caveats.push(
+      supply === "services"
+        ? text.caveats.pisCofinsServices
+        : text.caveats.pisCofinsGoods
+    );
+  }
+
+  const selectiveAmount = lineAmount("selective");
+  if (selectiveAmount > 0) {
+    caveats.push(
+      year.year === 2027
+        ? text.caveats.selective2027
+        : text.caveats.selectiveAfter2027
+    );
+  }
+
+  if (Number(year.total_tax) > 0) {
+    caveats.push(text.caveats.credits);
+  }
+
+  return caveats;
 }
