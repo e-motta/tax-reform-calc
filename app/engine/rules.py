@@ -106,6 +106,8 @@ class StateRate(BaseModel):
     internal_rate: Decimal
     source: str
     generalized_surcharge: Surcharge | None = None
+    rate_change_year: int | None = None
+    rate_before_change: Decimal | None = None
 
 
 class StatesFile(BaseModel):

@@ -245,4 +245,52 @@ def test_sergipe_surcharge_is_part_of_the_general_rule(rules):
     result = _run(rules, origin_uf="SE", destination_uf="SE")
     assert _line(result.baseline, "fcp").detail == "FECOEP"
     assert _line(result.baseline, "fcp").rate == Decimal("0.01")
+    # Baseline uses the rate before the 2027 change (19%)
     assert _line(result.baseline, "icms").rate == Decimal("0.19")
+
+
+def test_sergipe_rate_change_in_2027(rules):
+    """Lei 10.084/2026 raises Sergipe's ICMS from 19% to 20.5% on 1 April 2027."""
+    result = _run(rules, origin_uf="SE", destination_uf="SE")
+    # 2026 stays at 19%
+    year_2026 = _year(result, 2026)
+    assert _line(year_2026, "icms").rate == Decimal("0.19")
+    assert _line(year_2026, "fcp").rate == Decimal("0.01")
+    # 2027 uses the new 20.5% rate
+    year_2027 = _year(result, 2027)
+    assert _line(year_2027, "icms").rate == Decimal("0.205")
+    assert _line(year_2027, "fcp").rate == Decimal("0.01")
+
+
+def test_sergipe_rate_phase_out_2029_to_2032(rules):
+    """The phase-out uses Sergipe's new 20.5% rate."""
+    result = _run(rules, origin_uf="SE", destination_uf="SE")
+    # 2029: 20.5% * 0.9 = 18.45%
+    year_2029 = _year(result, 2029)
+    assert _line(year_2029, "icms").rate == Decimal("0.1845")
+    assert _line(year_2029, "fcp").rate == Decimal("0.009")
+    # 2030: 20.5% * 0.8 = 16.4%
+    year_2030 = _year(result, 2030)
+    assert _line(year_2030, "icms").rate == Decimal("0.164")
+    # 2031: 20.5% * 0.7 = 14.35%
+    year_2031 = _year(result, 2031)
+    assert _line(year_2031, "icms").rate == Decimal("0.1435")
+    # 2032: 20.5% * 0.6 = 12.3%
+    year_2032 = _year(result, 2032)
+    assert _line(year_2032, "icms").rate == Decimal("0.123")
+    # 2033: ICMS is extinguished
+    year_2033 = _year(result, 2033)
+    assert _line(year_2033, "icms").amount == 0
+
+
+def test_sergipe_difal_uses_new_rate_in_2027(rules):
+    """Interstate sales into Sergipe use the 20.5% destination rate from 2027."""
+    result = _run(rules, origin_uf="SP", destination_uf="SE")
+    # 2026: destination rate is 19%, interstate is 7%, DIFAL is 12%
+    year_2026 = _year(result, 2026)
+    assert _line(year_2026, "icms_interstate").rate == Decimal("0.07")
+    assert _line(year_2026, "icms_difal").rate == Decimal("0.12")
+    # 2027: destination rate is 20.5%, interstate is 7%, DIFAL is 13.5%
+    year_2027 = _year(result, 2027)
+    assert _line(year_2027, "icms_interstate").rate == Decimal("0.07")
+    assert _line(year_2027, "icms_difal").rate == Decimal("0.135")

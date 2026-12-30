@@ -12,8 +12,8 @@ def test_health_reports_the_rules_version():
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["rules_version"] == "2026-12-22"
-    assert body["rules_as_of"] == "2026-12-22"
+    assert body["rules_version"] == "2026-12-30"
+    assert body["rules_as_of"] == "2026-12-30"
 
 
 def test_rules_catalogue_is_bilingual_and_marks_simples():
@@ -93,6 +93,9 @@ def test_openapi_is_exposed():
     assert "1 March 2027" in description
     assert "physical plenary" in description
     assert "Flávio Dino" in description
+    assert "Sergipe" in description
+    assert "Lei 10.084/2026" in description
+    assert "20.5%" in description
 
 
 def test_ui_is_served_from_the_same_origin():

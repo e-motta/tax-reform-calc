@@ -239,6 +239,7 @@ def _year(
             factor=factor,
             pis_rate=pis_rate,
             cofins_rate=cofins_rate,
+            year=year,
         )
         lines.extend(goods_lines)
     else:
@@ -311,6 +312,22 @@ def _year(
     )
 
 
+def _effective_state_rate(state: StateRate, year: int | None) -> Decimal:
+    """Return the state's internal rate for a given year.
+
+    If the state has a rate_change_year, use rate_before_change for years
+    before that; otherwise use internal_rate. The baseline (year=None)
+    uses the rate before the change if one exists.
+    """
+    if state.rate_change_year is None:
+        return state.internal_rate
+    if year is None or year < state.rate_change_year:
+        if state.rate_before_change is not None:
+            return state.rate_before_change
+        return state.internal_rate
+    return state.internal_rate
+
+
 def _goods_invoice(
     *,
     net: Decimal,
@@ -320,9 +337,10 @@ def _goods_invoice(
     factor: Decimal,
     pis_rate: Decimal,
     cofins_rate: Decimal,
+    year: int | None = None,
 ) -> tuple[Decimal, list[TaxLine]]:
     taxing = destination if interstate_nominal is not None else origin
-    icms_rate = taxing.internal_rate * factor
+    icms_rate = _effective_state_rate(taxing, year) * factor
     fcp_rate = ZERO
     fcp_detail = None
     if taxing.generalized_surcharge is not None:

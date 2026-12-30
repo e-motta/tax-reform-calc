@@ -61,7 +61,7 @@ This is the tax debited on one supply. It is not the net burden of a firm that c
 
 ## Where the numbers come from
 
-`rules/2026-12-22/` is the ruleset. Each rate has a citation. The directory name is the version, and it matches `as_of` in `manifest.yaml`. The earlier rulesets, `rules/2026-12-21/`, `rules/2026-12-11/` and `rules/2026-11-13/`, stay in the tree.
+`rules/2026-12-30/` is the ruleset. Each rate has a citation. The directory name is the version, and it matches `as_of` in `manifest.yaml`. The earlier rulesets, `rules/2026-12-22/`, `rules/2026-12-21/`, `rules/2026-12-11/` and `rules/2026-11-13/`, stay in the tree.
 
 For 2027 the CBS reference is official. [Senate Resolution 61 of 10 December 2026](https://legis.senado.leg.br/norma/44612226/publicacao/44616287), published in the DOU on 11 December 2026 (Seção 1, nº 233, page 4), fixes it at **10.5%**. LC 214/2025, art. 347, then reduces the rate charged in 2027 and 2028 by 0.1 percentage point, so the 2027 standard CBS rate in this tool is **10.4%**. [Agência Senado](https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027) states that standard rate directly. The resolution also sets a 39.7% redutor for purchases by the direct public administration, autarquias and public foundations. That redutor is not modelled: the customer here is a final consumer. The bill page is [PRS 76/2026](https://www25.senado.leg.br/web/atividade/materias/-/materia/176876); a text mirror is on [LegisWeb](https://www.legisweb.com.br/legislacao/?id=505934).
 
@@ -76,6 +76,8 @@ The 26.5% figure in the statute is a review cap ([LC 214/2025, art. 475, § 11](
 Selective-tax rates for 2027 come from [Provisional Measure 1.399 of 4 November 2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm). The tax starts on 1 March 2027. Later years keep that rate and are marked as a holding assumption. The statute still requires an escalation for drinks and tobacco from 2029 to 2033, and that escalation has no published number.
 
 Modal ICMS rates are the general rate in each state's statute, with the poverty-fund surcharge only where it is part of that general rule (Rio de Janeiro and Sergipe). A product rate, a fuel rate, or a municipal ISS table is a later version.
+
+For Sergipe, [Lei Estadual nº 10.084/2026](https://iose.se.gov.br/apifront/portal/edicoes/publicacoes_ver_conteudo/359072), sanctioned on 29 December 2026, raises the general internal ICMS rate from 19% to 20.5% on 1 April 2027. [Lei Estadual nº 10.083/2026](https://iose.se.gov.br/apifront/portal/edicoes/publicacoes_ver_conteudo/359070), also sanctioned on 29 December 2026, defines the goods and services subject to the 1% poverty fund surcharge (Fecoep): NCM chapters 6 through 97 and interstate freight services, with exclusions for fuels, natural gas, electricity, communications, collective transport, essential items, cesta básica, school materials, and goods subject to the 2-point surcharge. This surcharge list satisfies the requirement from [STF ADI 7972](https://noticias.stf.jus.br/postsnoticias/stf-invalida-regras-de-sergipe-sobre-adicional-de-icms-para-combate-a-pobreza/). Lei 10.083 enters into force on 29 December 2026; Lei 10.084 produces effects from 1 April 2027. The 2027 column shows the 20.5% rate for Sergipe because it applies for most of the year; 2026 uses 19%.
 
 Adding a ruleset is a new directory. The loader takes the latest name, or `RULES_VERSION`.
 

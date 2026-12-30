@@ -27,6 +27,11 @@ effect. After a destaque by Justice Flávio Dino on the night of
 with no date set. The annual figures are unchanged and describe the
 regime from 1 March.
 
+For Sergipe, Lei 10.084/2026 raises the general internal ICMS rate from
+19% to 20.5% on 1 April 2027. Lei 10.083/2026 defines the goods and
+services subject to the 1% poverty fund surcharge (Fecoep). The 2027
+column shows the 20.5% rate for Sergipe. The 2026 column uses 19%.
+
 This is one taxable supply, with no input credit. It is a comparison of the
 tax debited on the operation, not a filing tool.
 """

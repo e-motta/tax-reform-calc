@@ -19,8 +19,8 @@ VALOR_URL = (
 
 def test_shipped_rules_carry_a_source_and_an_as_of_date():
     rules = load_rules()
-    assert rules.version == "2026-12-22"
-    assert str(rules.manifest.as_of) == "2026-12-22"
+    assert rules.version == "2026-12-30"
+    assert str(rules.manifest.as_of) == "2026-12-30"
     assert rules.manifest.estimates.source.strip()
     assert rules.manifest.estimates.tcu_source_url.startswith("https://")
     assert rules.manifest.estimates.statutory_review_cap == Decimal("0.265")
@@ -71,7 +71,7 @@ def test_2027_start_is_postponed_in_the_notes_and_the_rates_stay():
     assert "Flávio Dino" in year.source_pt
     assert "ainda não" in year.source_pt
     assert "Plenário virtual extraordinário, das 18h" not in year.source_pt
-    manifest = Path("rules/2026-12-22/manifest.yaml").read_text(encoding="utf-8")
+    manifest = Path("rules/2026-12-30/manifest.yaml").read_text(encoding="utf-8")
     assert STF_URL in manifest
     assert VALOR_URL in manifest
     assert "physical plenary" in manifest
@@ -85,3 +85,24 @@ def test_later_years_use_the_2027_cbs_reference_and_keep_the_ibs_estimate():
     assert estimates.combined_reference == Decimal("0.2920")
     assert estimates.tcu_cbs_reference == Decimal("0.113")
     assert estimates.cbs_reference != estimates.tcu_cbs_reference
+
+
+def test_sergipe_laws_are_cited_in_the_manifest():
+    manifest = Path("rules/2026-12-30/manifest.yaml").read_text(encoding="utf-8")
+    assert "sergipe_lei_10084" in manifest
+    assert "sergipe_lei_10083" in manifest
+    assert "10.084" in manifest
+    assert "10.083" in manifest
+    assert "iose.se.gov.br" in manifest
+    assert "stf_adi_7972" in manifest
+
+
+def test_sergipe_state_has_rate_change_fields():
+    rules = load_rules()
+    sergipe = rules.state("SE")
+    assert sergipe is not None
+    assert sergipe.internal_rate == Decimal("0.205")
+    assert sergipe.rate_change_year == 2027
+    assert sergipe.rate_before_change == Decimal("0.19")
+    assert "10.084" in sergipe.source
+    assert "10.083" in sergipe.generalized_surcharge.source
