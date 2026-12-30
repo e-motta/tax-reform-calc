@@ -73,10 +73,17 @@ export function renderResult() {
   source.textContent = state.lang === "pt" ? selected.source_pt : selected.source;
   root.append(source);
 
-  const disclaimer = document.createElement("p");
-  disclaimer.className = "disclaimer";
-  disclaimer.textContent = text.disclaimer;
-  root.append(disclaimer);
+  const hasIcmsOrSurcharge = selected.lines.some(
+    (line) =>
+      (line.code.startsWith("icms") || line.code === "fcp") &&
+      Number(line.amount) > 0
+  );
+  if (hasIcmsOrSurcharge) {
+    const disclaimer = document.createElement("p");
+    disclaimer.className = "disclaimer";
+    disclaimer.textContent = text.disclaimer;
+    root.append(disclaimer);
+  }
 
   const details = document.createElement("details");
   const summary = document.createElement("summary");
